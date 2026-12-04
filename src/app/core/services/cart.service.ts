@@ -84,13 +84,20 @@ export class CartService {
   }
 
   updateQuantity(productId: string, quantity: number): void {
-    if (quantity <= 0) {
+    const item = this.itemsSignal().find((entry) => entry.product.id === productId);
+    if (!item) return;
+
+    const max = Math.max(0, item.product.stock);
+    if (quantity <= 0 || max === 0) {
       this.remove(productId);
       return;
     }
+
     this.itemsSignal.set(
-      this.itemsSignal().map((item) =>
-        item.product.id === productId ? { ...item, quantity } : item
+      this.itemsSignal().map((entry) =>
+        entry.product.id === productId
+          ? { ...entry, quantity: Math.min(Math.floor(quantity), max) }
+          : entry
       )
     );
   }

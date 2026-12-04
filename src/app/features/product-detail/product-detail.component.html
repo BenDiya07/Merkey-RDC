@@ -86,7 +86,12 @@
         <button class="tab-btn" [class.tab-btn--active]="activeTab === 'shipping'" (click)="activeTab = 'shipping'">Livraison</button>
       </div>
       <div class="tabs-content">
-        <p *ngIf="activeTab === 'description'">{{ product()!.description }} Nos lunettes sont des accessoires de mode non médicaux, sans correction, pensés pour compléter votre style avec un confort optimal.</p>
+        <p *ngIf="activeTab === 'description'">
+          {{ product()!.description || 'Des lunettes non médicales pensées pour compléter votre style avec confort.' }}
+        </p>
+        <p *ngIf="activeTab === 'description'" class="tabs-note">
+          Nos lunettes sont des accessoires de mode non médicaux, sans correction.
+        </p>
         <ul *ngIf="activeTab === 'features'">
           <li *ngFor="let feature of product()!.features"><i class="pi pi-check-circle"></i> {{ feature }}</li>
         </ul>

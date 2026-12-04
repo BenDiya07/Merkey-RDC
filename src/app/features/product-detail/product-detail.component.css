@@ -327,6 +327,12 @@
   margin-top: 0.4rem;
 }
 
+.tabs-content .tabs-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
 /* ---------- Related ---------- */
 .related {
   margin-top: 1rem;
