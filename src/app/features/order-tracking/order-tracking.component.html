@@ -1,0 +1,140 @@
+<section class="page-hero page-hero--small">
+  <div class="container">
+    <p class="eyebrow">Service client</p>
+    <h1>Suivre ma commande</h1>
+    <p>Entrez votre référence Merkey et le numéro de téléphone utilisé lors de la commande.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tracking-wrap">
+    <form class="tracking-card" (ngSubmit)="submit()">
+      <div class="tracking-fields">
+        <label class="form-group">
+          <span class="form-label">Référence de commande</span>
+          <input
+            class="form-control"
+            name="reference"
+            [(ngModel)]="reference"
+            placeholder="ex. MRK-A27C763B"
+            autocomplete="off"
+            required
+          />
+        </label>
+
+        <label class="form-group">
+          <span class="form-label">Téléphone</span>
+          <input
+            class="form-control"
+            name="phone"
+            [(ngModel)]="phone"
+            placeholder="ex. +243 828 498 126"
+            inputmode="tel"
+            autocomplete="tel"
+            required
+          />
+        </label>
+      </div>
+
+      <button class="btn btn-primary tracking-submit" type="submit" [disabled]="loading()">
+        <i class="pi" [class.pi-search]="!loading()" [class.pi-spin]="loading()" [class.pi-spinner]="loading()"></i>
+        {{ loading() ? 'Recherche...' : 'Suivre ma commande' }}
+      </button>
+
+      <p class="tracking-hint">
+        Besoin d'aide ?
+        <a [href]="whatsappSupport()" target="_blank" rel="noopener">Contactez-nous sur WhatsApp</a>.
+      </p>
+    </form>
+
+    <div class="tracking-error" *ngIf="error()" role="alert">
+      <i class="pi pi-exclamation-circle"></i>
+      <span>{{ error() }}</span>
+    </div>
+
+    <article class="tracking-result" *ngIf="tracking() as order">
+      <header class="tracking-result-head">
+        <div>
+          <p class="eyebrow">Commande</p>
+          <h2>{{ order.reference }}</h2>
+          <p class="tracking-meta">
+            Passée le {{ formatDate(order.createdAt) }}
+            <span *ngIf="order.customerCity"> · {{ order.customerCity }}</span>
+          </p>
+        </div>
+        <span class="status-pill" [class.status-pill--cancelled]="order.status === 'cancelled'">
+          {{ statusLabels[order.status] }}
+        </span>
+      </header>
+
+      <div class="tracking-cancelled" *ngIf="order.status === 'cancelled'">
+        <i class="pi pi-info-circle"></i>
+        Cette commande a été annulée. Contactez-nous sur WhatsApp si vous pensez qu'il s'agit d'une erreur.
+      </div>
+
+      <div class="tracking-steps" *ngIf="order.status !== 'cancelled'">
+        <div
+          class="tracking-step"
+          *ngFor="let step of statuses; let i = index"
+          [class.is-done]="isDone(i)"
+          [class.is-current]="isCurrent(step.key)"
+        >
+          <span class="tracking-dot">
+            <i class="pi pi-check" *ngIf="isDone(i)"></i>
+            <span *ngIf="!isDone(i)">{{ i + 1 }}</span>
+          </span>
+          <span class="tracking-step-label">{{ step.label }}</span>
+        </div>
+      </div>
+
+      <div class="tracking-grid">
+        <section>
+          <h3>Articles</h3>
+          <ul class="tracking-items">
+            <li *ngFor="let item of order.items">
+              <span class="tracking-item-name">{{ item.productName }} × {{ item.quantity }}</span>
+              <span>{{ item.lineTotal | number:'1.2-2' }} $</span>
+            </li>
+          </ul>
+
+          <dl class="tracking-totals">
+            <div>
+              <dt>Sous-total</dt>
+              <dd>{{ order.subtotal | number:'1.2-2' }} $</dd>
+            </div>
+            <div *ngIf="order.discount > 0">
+              <dt>Remise</dt>
+              <dd>-{{ order.discount | number:'1.2-2' }} $</dd>
+            </div>
+            <div>
+              <dt>Livraison</dt>
+              <dd>{{ order.shipping > 0 ? (order.shipping | number:'1.2-2') + ' $' : 'Offerte' }}</dd>
+            </div>
+            <div class="tracking-total">
+              <dt>Total</dt>
+              <dd>{{ order.total | number:'1.2-2' }} $</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section>
+          <h3>Historique</h3>
+          <ol class="tracking-timeline">
+            <li *ngFor="let event of order.timeline">
+              <span class="tracking-timeline-dot"></span>
+              <div>
+                <strong>{{ statusLabels[event.status] }}</strong>
+                <span>{{ formatDate(event.changedAt) }}</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <a class="btn btn-whatsapp" [href]="whatsappSupport()" target="_blank" rel="noopener">
+        <i class="pi pi-whatsapp"></i>
+        Contacter Merkey
+      </a>
+    </article>
+  </div>
+</section>

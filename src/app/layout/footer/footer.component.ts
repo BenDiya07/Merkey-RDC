@@ -29,6 +29,7 @@ export class FooterComponent {
     { label: 'Accueil', path: '/' },
     { label: 'La boutique', path: '/produits' },
     { label: 'Mon panier', path: '/panier' },
+    { label: 'Suivre ma commande', path: '/suivi' },
     { label: 'À propos', path: '/a-propos' }
   ];
 

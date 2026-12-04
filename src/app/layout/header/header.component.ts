@@ -35,7 +35,8 @@ export class HeaderComponent {
     { label: 'Accueil', path: '/', exact: true },
     { label: 'Boutique', path: '/produits' },
     { label: 'À propos', path: '/a-propos' },
-    { label: 'Contact', path: '/contact' }
+    { label: 'Contact', path: '/contact' },
+    { label: 'Suivi commande', path: '/suivi' }
   ];
 
   categories = [{ label: 'Lumière bleue', path: '/produits', category: 'lumierebleue' },

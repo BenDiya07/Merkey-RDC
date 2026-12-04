@@ -26,6 +26,33 @@ export interface OrderConfirmation {
   status: string;
 }
 
+export interface OrderTrackingItem {
+  productName: string;
+  quantity: number;
+  unitPrice: number;
+  lineTotal: number;
+}
+
+export interface OrderTrackingEvent {
+  status: string;
+  changedAt: string;
+}
+
+export interface OrderTracking {
+  reference: string;
+  status: string;
+  customerName: string;
+  customerCity: string | null;
+  subtotal: number;
+  discount: number;
+  shipping: number;
+  total: number;
+  createdAt: string;
+  updatedAt: string;
+  items: OrderTrackingItem[];
+  timeline: OrderTrackingEvent[];
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -52,6 +79,26 @@ export class OrderService {
           throw error;
         }
         return data as OrderConfirmation;
+      })
+    );
+  }
+
+  /**
+   * Suivi public : la fonction RPC exige la référence ET le téléphone.
+   * Elle ne renvoie qu'un sous-ensemble des données de la commande.
+   */
+  trackOrder(reference: string, phone: string): Observable<OrderTracking> {
+    return from(
+      this.supabase.client.rpc('get_order_tracking', {
+        p_reference: reference.trim(),
+        p_phone: phone.trim()
+      })
+    ).pipe(
+      map(({ data, error }) => {
+        if (error) {
+          throw error;
+        }
+        return data as OrderTracking;
       })
     );
   }

@@ -189,8 +189,17 @@
       Paiement à la livraison. Nous vous contacterons au
       <strong>{{ customerPhone }}</strong> pour confirmer la livraison.
     </p>
-    <a routerLink="/produits" class="btn btn-primary btn-lg">
-      <i class="pi pi-shopping-bag"></i> Continuer vos achats
-    </a>
+    <div class="confirmation-actions">
+      <a
+        [routerLink]="['/suivi']"
+        [queryParams]="{ ref: order.reference, phone: customerPhone }"
+        class="btn btn-primary btn-lg"
+      >
+        <i class="pi pi-search"></i> Suivre ma commande
+      </a>
+      <a routerLink="/produits" class="btn btn-outline btn-lg">
+        <i class="pi pi-shopping-bag"></i> Continuer vos achats
+      </a>
+    </div>
   </div>
 </section>
