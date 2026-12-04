@@ -1,39 +1,63 @@
-<!-- Newsletter -->
 <section class="footer-newsletter">
   <div class="container newsletter-inner">
     <div class="newsletter-text">
-      <h3 class="newsletter-title">Restez dans la tendance</h3>
-      <p class="newsletter-sub">Recevez nos nouveautés, promos exclusives et réductions réservées aux abonnés.</p>
+      <span class="section-tag">Newsletter Merkey</span>
+      <h3 class="newsletter-title">Recevez les nouveautés en avant-première.</h3>
+      <p class="newsletter-sub">
+        Nouveaux modèles, offres exclusives et conseils pour choisir vos lunettes.
+      </p>
     </div>
-    <form class="newsletter-form" (ngSubmit)="subscribe()" novalidate>
-      <input
-        type="email"
-        [(ngModel)]="newsletterEmail"
-        name="newsletter-email"
-        class="newsletter-input"
-        placeholder="Votre adresse email"
-        aria-label="Votre adresse email"
-      >
-      <button type="submit" class="btn btn-orange btn-sm">
-        <i class="pi pi-send"></i> S'abonner
-      </button>
-    </form>
-    <p class="newsletter-error" *ngIf="newsletterError">{{ newsletterError }}</p>
-    <p class="newsletter-success" *ngIf="newsletterSent"><i class="pi pi-check-circle"></i> Vous êtes abonné. À très vite !</p>
+
+    <div class="newsletter-panel">
+      <form class="newsletter-form" (ngSubmit)="subscribe()" novalidate>
+        <input
+          id="newsletter-email"
+          type="email"
+          [(ngModel)]="newsletterEmail"
+          name="newsletter-email"
+          class="newsletter-input"
+          placeholder="Votre adresse email"
+          aria-label="Votre adresse email"
+          autocomplete="email"
+        >
+        <button type="submit" class="btn btn-orange btn-sm" [disabled]="newsletterSubmitting">
+          <i class="pi" [ngClass]="newsletterSubmitting ? 'pi-spinner pi-spin' : 'pi-send'" aria-hidden="true"></i>
+          {{ newsletterSubmitting ? 'Envoi...' : "S'abonner" }}
+        </button>
+      </form>
+      <p class="newsletter-error" *ngIf="newsletterError" role="alert">{{ newsletterError }}</p>
+      <p class="newsletter-success" *ngIf="newsletterSent" role="status">
+        <i class="pi pi-check-circle" aria-hidden="true"></i>
+        Vous êtes abonné. À très vite !
+      </p>
+    </div>
   </div>
 </section>
 
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <div class="footer-logo-row">
-        <img src="images/logo.webp" alt="Logo Merkey" class="footer-logo">
-        <span class="footer-brand-name">Merkey</span>
-      </div>
+      <a routerLink="/" class="footer-logo-row" aria-label="Merkey, retour à l'accueil">
+        <span class="footer-logo-mark">
+          <img src="images/logo.webp" alt="" class="footer-logo">
+        </span>
+        <span class="footer-brand-copy">
+          <span class="footer-brand-name">Merkey</span>
+          <span class="footer-brand-sub">Lunetterie · Kinshasa</span>
+        </span>
+      </a>
+
       <p class="footer-tagline">
         Des lunettes non médicales stylées, pensées pour tous. Style, confort et accessibilité au cœur de la RDC.
       </p>
-      <div class="footer-socials">
+
+      <div class="footer-services">
+        <span><i class="pi pi-truck" aria-hidden="true"></i> Livraison en RDC</span>
+        <span><i class="pi pi-wallet" aria-hidden="true"></i> Paiement à la livraison</span>
+        <span><i class="pi pi-whatsapp" aria-hidden="true"></i> Support WhatsApp</span>
+      </div>
+
+      <div class="footer-socials" aria-label="Réseaux sociaux">
         <a
           *ngFor="let social of socials"
           [href]="social.url"
@@ -42,7 +66,7 @@
           [attr.aria-label]="social.label"
           class="footer-social"
         >
-          <i [class]="'pi ' + social.icon"></i>
+          <i [class]="'pi ' + social.icon" aria-hidden="true"></i>
         </a>
       </div>
     </div>
@@ -68,10 +92,30 @@
     <div class="footer-col">
       <h4 class="footer-heading">Contact</h4>
       <ul class="footer-contact">
-        <li><i class="pi pi-map-marker"></i> {{ site.contact.address }}</li>
-        <li><i class="pi pi-phone"></i> {{ site.contact.phoneDisplay }}</li>
-        <li><i class="pi pi-envelope"></i> {{ site.contact.email }}</li>
-        <li><i class="pi pi-whatsapp"></i> Commande via WhatsApp</li>
+        <li>
+          <i class="pi pi-map-marker" aria-hidden="true"></i>
+          <span>{{ site.contact.address }}</span>
+        </li>
+        <li>
+          <i class="pi pi-phone" aria-hidden="true"></i>
+          <a [href]="'tel:+' + site.contact.whatsappE164">{{ site.contact.phoneDisplay }}</a>
+        </li>
+        <li>
+          <i class="pi pi-envelope" aria-hidden="true"></i>
+          <a [href]="'mailto:' + site.contact.email">{{ site.contact.email }}</a>
+        </li>
+        <li>
+          <i class="pi pi-clock" aria-hidden="true"></i>
+          <span>{{ site.contact.hours }}</span>
+        </li>
+        <li>
+          <i class="pi pi-whatsapp" aria-hidden="true"></i>
+          <a
+            [href]="'https://wa.me/' + site.contact.whatsappE164"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Commander sur WhatsApp</a>
+        </li>
       </ul>
     </div>
   </div>

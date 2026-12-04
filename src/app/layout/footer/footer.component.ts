@@ -28,9 +28,11 @@ export class FooterComponent {
   quickLinks = [
     { label: 'Accueil', path: '/' },
     { label: 'La boutique', path: '/produits' },
+    { label: 'Mes favoris', path: '/favoris' },
     { label: 'Mon panier', path: '/panier' },
     { label: 'Suivre ma commande', path: '/suivi' },
-    { label: 'À propos', path: '/a-propos' }
+    { label: 'À propos', path: '/a-propos' },
+    { label: 'Contact', path: '/contact' }
   ];
 
   categories = [
@@ -67,7 +69,4 @@ export class FooterComponent {
     });
   }
 
-  goToCategory(category: string): void {
-    this.toastService.show('Boutique bientôt disponible', 'pi-info-circle');
-  }
 }

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, inject } from '@angular/core';
+import { Component, HostListener, OnDestroy, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { SITE } from '../../core/config/site.config';
@@ -19,9 +19,9 @@ interface NavLink {
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnDestroy {
   mobileMenuOpen = false;
-  mobileSearchOpen = false;
+  mobileCategoriesOpen = false;
   scrolled = false;
   searchTerm = '';
   categoryDropdownOpen = false;
@@ -39,27 +39,49 @@ export class HeaderComponent {
     { label: 'Suivi commande', path: '/suivi' }
   ];
 
-  categories = [{ label: 'Lumière bleue', path: '/produits', category: 'lumierebleue' },
+  categories = [
+    { label: 'Lumière bleue', path: '/produits', category: 'lumierebleue' },
     { label: 'Photogrey', path: '/produits', category: 'photogrey' },
     { label: 'Lunettes de soleil', path: '/produits', category: 'soleil' },
-    { label: 'Accessoires', path: '/produits', category: 'accessoires' }];
+    { label: 'Accessoires', path: '/produits', category: 'accessoires' }
+  ];
 
   @HostListener('window:scroll', [])
   onWindowScroll(): void {
     this.scrolled = window.scrollY > 10;
   }
 
+  @HostListener('window:resize', [])
+  onWindowResize(): void {
+    if (window.innerWidth > 900) {
+      this.closeMenu();
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closeMenu();
+  }
+
   toggleMobileMenu(): void {
     this.mobileMenuOpen = !this.mobileMenuOpen;
-    if (this.mobileMenuOpen) {
-      this.mobileSearchOpen = false;
-    }
+    this.mobileCategoriesOpen = false;
+    this.updateBodyScrollLock();
   }
 
   closeMenu(): void {
     this.mobileMenuOpen = false;
-    this.mobileSearchOpen = false;
+    this.mobileCategoriesOpen = false;
     this.categoryDropdownOpen = false;
+    this.updateBodyScrollLock();
+  }
+
+  private updateBodyScrollLock(): void {
+    document.body.style.overflow = this.mobileMenuOpen ? 'hidden' : '';
+  }
+
+  ngOnDestroy(): void {
+    document.body.style.overflow = '';
   }
 
   toggleCategoryDropdown(): void {
