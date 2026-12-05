@@ -36,26 +36,7 @@ export class HomeComponent implements OnInit {
     { label: 'Accessoires', category: 'accessoires' }
   ];
 
-  testimonials: Testimonial[] = [
-    {
-      name: 'Awa D.',
-      role: 'Cliente vérifiée',
-      content: 'Je recommande à 100% ! Des lunettes magnifiques, confortables et très bien finies. Le service client est au top.',
-      rating: 5
-    },
-    {
-      name: 'Jean-Marc K.',
-      role: 'Client vérifié',
-      content: 'La paire Photogrey est géniale, elle s\u2019adapte à la lumière et j\u2019ai l\u2019impression d\u2019avoir payé 3 fois le prix.',
-      rating: 5
-    },
-    {
-      name: 'Fatima B.',
-      role: 'Cliente vérifiée',
-      content: 'Livraison rapide à Kinshasa et monture identique aux photos. Merkey est devenu mon fournisseur de lunettes préféré.',
-      rating: 4
-    }
-  ];
+  testimonials: Testimonial[] = [];
 
   testimonialStars(n: number): number[] {
     return Array.from({ length: n }, (_, i) => i);

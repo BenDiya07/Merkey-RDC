@@ -1,12 +1,19 @@
-<section class="page-hero page-hero--small">
+<section class="page-head">
   <div class="container">
-    <p class="eyebrow">Service client</p>
-    <h1>Suivre ma commande</h1>
-    <p>Entrez votre référence Merkey et le numéro de téléphone utilisé lors de la commande.</p>
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a routerLink="/">Accueil</a>
+      <i class="pi pi-angle-right" aria-hidden="true"></i>
+      <span>Suivi de commande</span>
+    </nav>
+    <span class="section-tag">Service client</span>
+    <h1 class="page-title">Suivre ma commande</h1>
+    <p class="page-subtitle">
+      Saisissez la référence de commande et le numéro utilisé lors de l'achat.
+    </p>
   </div>
 </section>
 
-<section class="section">
+<section class="section tracking-section">
   <div class="container tracking-wrap">
     <form class="tracking-card" (ngSubmit)="submit()">
       <div class="tracking-fields">
@@ -36,9 +43,9 @@
         </label>
       </div>
 
-      <button class="btn btn-primary tracking-submit" type="submit" [disabled]="loading()">
-        <i class="pi" [class.pi-search]="!loading()" [class.pi-spin]="loading()" [class.pi-spinner]="loading()"></i>
-        {{ loading() ? 'Recherche...' : 'Suivre ma commande' }}
+      <button type="submit" class="btn btn-primary tracking-submit" [disabled]="loading()" [attr.aria-busy]="loading()">
+        <i class="pi" [ngClass]="loading() ? 'pi-spin pi-spinner' : 'pi-search'" aria-hidden="true"></i>
+        {{ loading() ? 'Traitement...' : 'Suivre ma commande' }}
       </button>
 
       <p class="tracking-hint">
@@ -47,28 +54,26 @@
       </p>
     </form>
 
-    <div class="tracking-error" *ngIf="error()" role="alert">
-      <i class="pi pi-exclamation-circle"></i>
+    <div class="tracking-error" *ngIf="error()" role="alert" aria-live="assertive">
+      <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
       <span>{{ error() }}</span>
     </div>
 
     <article class="tracking-result" *ngIf="tracking() as order">
       <header class="tracking-result-head">
         <div>
-          <p class="eyebrow">Commande</p>
+          <span class="section-tag">Commande</span>
           <h2>{{ order.reference }}</h2>
           <p class="tracking-meta">
             Passée le {{ formatDate(order.createdAt) }}
             <span *ngIf="order.customerCity"> · {{ order.customerCity }}</span>
           </p>
         </div>
-        <span class="status-pill" [class.status-pill--cancelled]="order.status === 'cancelled'">
-          {{ statusLabels[order.status] }}
-        </span>
+        <span class="status-pill" [ngClass]="'status-pill--' + order.status">{{ statusLabels[order.status] }}</span>
       </header>
 
       <div class="tracking-cancelled" *ngIf="order.status === 'cancelled'">
-        <i class="pi pi-info-circle"></i>
+        <i class="pi pi-info-circle" aria-hidden="true"></i>
         Cette commande a été annulée. Contactez-nous sur WhatsApp si vous pensez qu'il s'agit d'une erreur.
       </div>
 
@@ -78,9 +83,10 @@
           *ngFor="let step of statuses; let i = index"
           [class.is-done]="isDone(i)"
           [class.is-current]="isCurrent(step.key)"
+          [attr.aria-current]="isCurrent(step.key) ? 'step' : null"
         >
           <span class="tracking-dot">
-            <i class="pi pi-check" *ngIf="isDone(i)"></i>
+            <i class="pi pi-check" *ngIf="isDone(i)" aria-hidden="true"></i>
             <span *ngIf="!isDone(i)">{{ i + 1 }}</span>
           </span>
           <span class="tracking-step-label">{{ step.label }}</span>
@@ -131,10 +137,16 @@
         </section>
       </div>
 
-      <a class="btn btn-whatsapp" [href]="whatsappSupport()" target="_blank" rel="noopener">
-        <i class="pi pi-whatsapp"></i>
-        Contacter Merkey
-      </a>
+      <div class="tracking-support">
+        <div>
+          <strong>Une question sur cette commande ?</strong>
+          <span>Notre équipe peut vous répondre sur WhatsApp.</span>
+        </div>
+        <a class="btn btn-primary btn-sm" [href]="whatsappSupport()" target="_blank" rel="noopener">
+          <i class="pi pi-whatsapp" aria-hidden="true"></i>
+          Contacter Merkey
+        </a>
+      </div>
     </article>
   </div>
 </section>

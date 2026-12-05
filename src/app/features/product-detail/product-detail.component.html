@@ -1,16 +1,14 @@
 <section class="detail-section" *ngIf="product()">
   <div class="container">
-    <!-- Breadcrumb -->
     <nav class="breadcrumb" aria-label="Fil d'Ariane">
       <a routerLink="/">Accueil</a>
-      <i class="pi pi-angle-right"></i>
+      <i class="pi pi-angle-right" aria-hidden="true"></i>
       <a routerLink="/produits">Boutique</a>
-      <i class="pi pi-angle-right"></i>
-      <span>{{ product()!.category }}</span>
+      <i class="pi pi-angle-right" aria-hidden="true"></i>
+      <span>{{ product()!.name }}</span>
     </nav>
 
     <div class="detail-grid">
-      <!-- Gallery -->
       <div class="gallery">
         <div class="gallery-main">
           <span class="gallery-badge" *ngIf="product()!.discount">-{{ product()!.discount }}%</span>
@@ -18,18 +16,19 @@
         </div>
         <div class="gallery-thumbs" *ngIf="images.length > 1">
           <button
+            type="button"
             *ngFor="let image of images; let i = index"
             class="gallery-thumb"
             [class.gallery-thumb--active]="selectedImage() === image"
             (click)="selectImage(image)"
-            [attr.aria-label]="'Image ' + (i + 1)"
+            [attr.aria-label]="'Afficher l’image ' + (i + 1) + ' de ' + product()!.name"
+            [attr.aria-pressed]="selectedImage() === image"
           >
-            <img [src]="image" [alt]="product()!.name + ' — image ' + (i + 1)">
+            <img [src]="image" [alt]="product()!.name + ' — vue ' + (i + 1)">
           </button>
         </div>
       </div>
 
-      <!-- Info -->
       <div class="detail-info">
         <span class="product-category">{{ categoryLabels[product()!.category] }}</span>
         <h1 class="detail-title">{{ product()!.name }}</h1>
@@ -37,99 +36,148 @@
         <div class="detail-price">
           <span class="price-now">{{ product()!.price.toFixed(2) }} $</span>
           <span class="price-old" *ngIf="product()!.oldPrice">{{ product()!.oldPrice!.toFixed(2) }} $</span>
-          <span class="price-discount" *ngIf="product()!.discount">Économisez {{ (product()!.oldPrice! - product()!.price).toFixed(2) }} $</span>
+          <span class="price-save" *ngIf="product()!.discount">
+            Économisez {{ (product()!.oldPrice! - product()!.price).toFixed(2) }} $
+          </span>
         </div>
 
         <p class="detail-description">{{ product()!.description }}</p>
 
-        <div class="stock-line">
-          <i class="pi" [ngClass]="product()!.stock > 0 ? 'pi-check-circle' : 'pi-exclamation-circle'"></i>
-          <span *ngIf="product()!.stock > 0">En stock — {{ product()!.stock }} disponibles</span>
+        <div class="stock-line" [class.stock-line--out]="product()!.stock === 0">
+          <i class="pi" [ngClass]="product()!.stock > 0 ? 'pi-check-circle' : 'pi-exclamation-circle'" aria-hidden="true"></i>
+          <span *ngIf="product()!.stock > 0">En stock — {{ product()!.stock }} disponible{{ product()!.stock > 1 ? 's' : '' }}</span>
           <span *ngIf="product()!.stock === 0">Rupture de stock</span>
         </div>
 
-        <!-- Quantity + actions -->
-        <div class="buy-row">
-          <div class="qty-stepper">
-            <button (click)="decrement()" aria-label="Diminuer la quantité">−</button>
-            <span>{{ quantity }}</span>
-            <button (click)="increment()" aria-label="Augmenter la quantité">+</button>
+        <div class="purchase-row">
+          <div class="qty-stepper" aria-label="Quantité">
+            <button type="button" (click)="decrement()" aria-label="Diminuer la quantité">−</button>
+            <span aria-live="polite">{{ quantity }}</span>
+            <button type="button" (click)="increment()" aria-label="Augmenter la quantité">+</button>
           </div>
 
-          <button class="btn btn-primary btn-lg" (click)="addToCart()" [disabled]="product()!.stock === 0">
-            <i class="pi pi-shopping-cart"></i> Ajouter au panier
+          <button type="button" class="btn btn-primary btn-lg add-btn" (click)="addToCart()" [disabled]="product()!.stock === 0">
+            <i class="pi pi-shopping-cart" aria-hidden="true"></i>
+            Ajouter au panier
           </button>
         </div>
 
-        <button class="btn btn-orange btn-lg buy-now" (click)="buyNow()" [disabled]="product()!.stock === 0">
+        <button type="button" class="btn btn-outline btn-lg buy-now" (click)="buyNow()" [disabled]="product()!.stock === 0">
           Commander maintenant
         </button>
 
-        <button class="wishlist-row" (click)="toggleFavorite()">
-          <i class="pi" [ngClass]="isFavorite() ? 'pi-heart-fill wishlist-on' : 'pi-heart'"></i>
-          {{ isFavorite() ? 'Dans vos favoris' : 'Ajouter aux favoris' }}
-        </button>
+        <div class="secondary-actions">
+          <button type="button" class="wishlist-row" (click)="toggleFavorite()" [attr.aria-pressed]="isFavorite()">
+            <i class="pi" [ngClass]="isFavorite() ? 'pi-heart-fill wishlist-on' : 'pi-heart'" aria-hidden="true"></i>
+            {{ isFavorite() ? 'Dans vos favoris' : 'Ajouter aux favoris' }}
+          </button>
+          <a
+            class="whatsapp-link"
+            [href]="'https://wa.me/' + site.contact.whatsappE164"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="pi pi-whatsapp" aria-hidden="true"></i>
+            Poser une question
+          </a>
+        </div>
 
         <div class="trust-row">
-          <div class="trust-item"><i class="pi pi-truck"></i><span>Livraison rapide</span></div>
-          <div class="trust-item"><i class="pi pi-shield"></i><span>Garantie qualité</span></div>
-          <div class="trust-item"><i class="pi pi-wallet"></i><span>Paiement à la livraison</span></div>
+          <span><i class="pi pi-truck" aria-hidden="true"></i> Livraison en RDC</span>
+          <span><i class="pi pi-wallet" aria-hidden="true"></i> Paiement à la livraison</span>
+          <span><i class="pi pi-search" aria-hidden="true"></i> Suivi par référence</span>
         </div>
       </div>
     </div>
 
-    <!-- Tabs -->
     <div class="detail-tabs">
-      <div class="tabs-header">
-        <button class="tab-btn" [class.tab-btn--active]="activeTab === 'description'" (click)="activeTab = 'description'">Description</button>
-        <button class="tab-btn" [class.tab-btn--active]="activeTab === 'features'" (click)="activeTab = 'features'">Caractéristiques</button>
-        <button class="tab-btn" [class.tab-btn--active]="activeTab === 'shipping'" (click)="activeTab = 'shipping'">Livraison</button>
+      <div class="tabs-header" role="tablist" aria-label="Informations produit">
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          [attr.aria-selected]="activeTab === 'description'"
+          (click)="activeTab = 'description'"
+          [class.tab-btn--active]="activeTab === 'description'"
+        >Description</button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          [attr.aria-selected]="activeTab === 'features'"
+          (click)="activeTab = 'features'"
+          [class.tab-btn--active]="activeTab === 'features'"
+        >Caractéristiques</button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          [attr.aria-selected]="activeTab === 'shipping'"
+          (click)="activeTab = 'shipping'"
+          [class.tab-btn--active]="activeTab === 'shipping'"
+        >Livraison</button>
       </div>
-      <div class="tabs-content">
-        <p *ngIf="activeTab === 'description'">
-          {{ product()!.description || 'Des lunettes non médicales pensées pour compléter votre style avec confort.' }}
-        </p>
-        <p *ngIf="activeTab === 'description'" class="tabs-note">
-          Nos lunettes sont des accessoires de mode non médicaux, sans correction.
-        </p>
+
+      <div class="tabs-content" role="tabpanel">
+        <ng-container *ngIf="activeTab === 'description'">
+          <p>{{ product()!.description || 'Des lunettes non médicales pensées pour compléter votre style avec confort.' }}</p>
+          <p class="tabs-note">Nos lunettes sont des accessoires de mode non médicaux, sans correction.</p>
+        </ng-container>
+
         <ul *ngIf="activeTab === 'features'">
-          <li *ngFor="let feature of product()!.features"><i class="pi pi-check-circle"></i> {{ feature }}</li>
+          <li *ngFor="let feature of product()!.features"><i class="pi pi-check" aria-hidden="true"></i> {{ feature }}</li>
         </ul>
-        <div *ngIf="activeTab === 'shipping'">
-          <p><i class="pi pi-check-circle"></i> Livraison disponible partout en RDC.</p>
-          <p><i class="pi pi-check-circle"></i> Délai de livraison : 24h à 72h selon la région.</p>
-          <p><i class="pi pi-check-circle"></i> Paiement : {{ site.commerce.paymentMethods.join(', ') }}.</p>
+
+        <div *ngIf="activeTab === 'shipping'" class="shipping-list">
+          <p><i class="pi pi-check" aria-hidden="true"></i> Livraison disponible partout en RDC.</p>
+          <p><i class="pi pi-check" aria-hidden="true"></i> Délai de livraison : 24h à 72h selon la région.</p>
+          <p><i class="pi pi-check" aria-hidden="true"></i> Paiement : {{ site.commerce.paymentMethods.join(', ') }}.</p>
         </div>
       </div>
     </div>
 
-    <!-- Related -->
-    <div class="related" *ngIf="related().length">
-      <h2 class="section-title">Vous aimerez aussi</h2>
+    <section class="related" *ngIf="related().length">
+      <div class="section-heading">
+        <div>
+          <span class="section-tag">Sélection</span>
+          <h2 class="section-title">Vous aimerez aussi</h2>
+        </div>
+      </div>
       <div class="related-grid">
         <app-product-card
           *ngFor="let product of related(); let i = index"
           [product]="product"
           appRevealAnimation
-          [appRevealAnimation]="((i % 3) * 0.08) + 's'"
+          [appRevealAnimation]="((i % 4) * 0.05) + 's'"
         ></app-product-card>
       </div>
-    </div>
+    </section>
   </div>
 </section>
 
-<section class="not-found" *ngIf="loadError()">
-  <div class="container not-found-inner">
-    <i class="pi pi-exclamation-triangle"></i>
+<div class="mobile-buy" *ngIf="product()">
+  <div>
+    <span>Total</span>
+    <strong>{{ product()!.price.toFixed(2) }} $</strong>
+  </div>
+  <button type="button" class="btn btn-primary" (click)="addToCart()" [disabled]="product()!.stock === 0">
+    <i class="pi pi-shopping-cart" aria-hidden="true"></i>
+    {{ product()!.stock === 0 ? 'Épuisé' : 'Ajouter' }}
+  </button>
+</div>
+
+<section class="state-section" *ngIf="loadError()">
+  <div class="container state-panel">
+    <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
     <h1>Impossible de charger le produit</h1>
     <p>Vérifiez votre connexion et réessayez.</p>
     <a routerLink="/produits" class="btn btn-primary btn-lg">Retour à la boutique</a>
   </div>
 </section>
 
-<section class="not-found" *ngIf="notFound()">
-  <div class="container not-found-inner">
-    <i class="pi pi-exclamation-triangle"></i>
+<section class="state-section" *ngIf="notFound()">
+  <div class="container state-panel">
+    <i class="pi pi-search" aria-hidden="true"></i>
     <h1>Produit introuvable</h1>
     <p>Ce produit n'existe pas ou n'est plus disponible.</p>
     <a routerLink="/produits" class="btn btn-primary btn-lg">Retour à la boutique</a>

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, HostListener, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Subject, switchMap, takeUntil } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -37,12 +37,19 @@ export class ProductsComponent implements OnInit, OnDestroy {
 
   selectedCategory = signal<ProductCategory | 'all'>('all');
   searchTerm = signal('');
+  searchInput = '';
   sort = signal<ProductSort>('relevance');
   products = signal<Product[]>([]);
   loading = signal(true);
   loadError = signal(false);
+  filtersOpen = signal(false);
 
   private destroy$ = new Subject<void>();
+
+  @HostListener('document:keydown.escape')
+  closeFilters(): void {
+    this.filtersOpen.set(false);
+  }
 
   ngOnInit(): void {
     this.route.queryParams
@@ -61,6 +68,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
       .subscribe({
         next: (result) => {
           this.searchTerm.set((this.route.snapshot.queryParams['q'] as string) ?? '');
+          this.searchInput = this.searchTerm();
           const cat = this.route.snapshot.queryParams['cat'] as ProductCategory | undefined;
           this.selectedCategory.set(cat ?? 'all');
           this.products.set(result);
@@ -79,7 +87,14 @@ export class ProductsComponent implements OnInit, OnDestroy {
   }
 
   selectCategory(category: ProductCategory | 'all'): void {
+    this.filtersOpen.set(false);
     const query = { ...this.route.snapshot.queryParams, cat: category === 'all' ? undefined : category };
+    this.router.navigate(['/produits'], { queryParams: this.cleanQuery(query) });
+  }
+
+  onSearch(): void {
+    const term = this.searchInput.trim();
+    const query = { ...this.route.snapshot.queryParams, q: term || undefined };
     this.router.navigate(['/produits'], { queryParams: this.cleanQuery(query) });
   }
 
@@ -91,6 +106,15 @@ export class ProductsComponent implements OnInit, OnDestroy {
     const query = { ...this.route.snapshot.queryParams };
     delete query['q'];
     this.router.navigate(['/produits'], { queryParams: this.cleanQuery(query) });
+  }
+
+  clearFilters(): void {
+    this.searchInput = '';
+    this.router.navigate(['/produits']);
+  }
+
+  openFilters(): void {
+    this.filtersOpen.set(true);
   }
 
   private reload(): void {

@@ -1,77 +1,133 @@
-<section class="page-hero">
-  <div class="container page-hero-inner">
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a routerLink="/">Accueil</a>
+      <i class="pi pi-angle-right" aria-hidden="true"></i>
+      <span>Boutique</span>
+    </nav>
     <span class="section-tag">La boutique</span>
-    <h1 class="page-hero-title">Nos lunettes stylées</h1>
-    <p class="page-hero-subtitle">
-      Des lunettes non médicales, tendance et accessibles. Trouvez le modèle qui vous ressemble.
-    </p>
+    <h1 class="page-title">Lunettes &amp; accessoires</h1>
+    <p class="page-subtitle">Trouvez la paire adaptée à votre usage et à votre style.</p>
   </div>
 </section>
 
 <section class="section products-section">
   <div class="container">
-    <!-- Search status -->
-    <div class="search-status" *ngIf="searchTerm()">
+    <div class="toolbar">
+      <form class="toolbar-search" (ngSubmit)="onSearch()" role="search">
+        <i class="pi pi-search" aria-hidden="true"></i>
+        <input
+          type="search"
+          name="product-search"
+          [(ngModel)]="searchInput"
+          placeholder="Rechercher un modèle..."
+          aria-label="Rechercher un produit"
+        >
+        <button type="submit" class="btn btn-primary btn-sm">Rechercher</button>
+      </form>
+
+      <div class="toolbar-bottom">
+        <div class="filter-bar" role="group" aria-label="Filtrer par catégorie">
+          <button
+            type="button"
+            *ngFor="let cat of categories"
+            class="filter-chip"
+            [class.filter-chip--active]="selectedCategory() === cat.value"
+            [attr.aria-pressed]="selectedCategory() === cat.value"
+            (click)="selectCategory(cat.value)"
+          >{{ cat.label }}</button>
+        </div>
+
+        <button type="button" class="filter-toggle" (click)="openFilters()" [attr.aria-expanded]="filtersOpen()" aria-controls="filters-panel">
+          <i class="pi pi-sliders-h" aria-hidden="true"></i>
+          Filtres
+        </button>
+
+        <div class="toolbar-right">
+          <span class="toolbar-count" aria-live="polite">{{ products().length }} modèle{{ products().length > 1 ? 's' : '' }}</span>
+          <label class="sort-label" for="sort">
+            Trier
+            <select id="sort" class="sort-select" [ngModel]="sort()" (ngModelChange)="sort.set($event); changeSort()">
+              <option *ngFor="let option of sortOptions" [ngValue]="option.value">{{ option.label }}</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-status" *ngIf="searchTerm()" aria-live="polite">
       <p>
         <strong>{{ products().length }}</strong> résultat{{ products().length > 1 ? 's' : '' }} pour
         « <strong>{{ searchTerm() }}</strong> »
       </p>
-      <button class="search-clear" (click)="clearSearch()">
-        <i class="pi pi-times"></i> Effacer
+      <button type="button" class="search-clear" (click)="clearSearch()">
+        <i class="pi pi-times" aria-hidden="true"></i> Effacer
       </button>
     </div>
 
-    <!-- Toolbar -->
-    <div class="toolbar">
-      <div class="filter-bar" role="group" aria-label="Filtrer par catégorie">
-        <button
-          *ngFor="let cat of categories"
-          class="filter-chip"
-          [class.filter-chip--active]="selectedCategory() === cat.value"
-          (click)="selectCategory(cat.value)"
-        >{{ cat.label }}</button>
-      </div>
-
-      <div class="toolbar-right">
-        <span class="toolbar-count">{{ products().length }} modèle{{ products().length > 1 ? 's' : '' }}</span>
-        <label class="sort-label" for="sort">
-          Trier
-          <select id="sort" class="sort-select" [ngModel]="sort()" (ngModelChange)="sort.set($event); changeSort()">
-            <option *ngFor="let option of sortOptions" [ngValue]="option.value">{{ option.label }}</option>
-          </select>
-        </label>
+    <div class="products-loading" *ngIf="loading()" aria-busy="true" aria-label="Chargement des produits">
+      <div class="skeleton-card" *ngFor="let item of [1,2,3,4,5,6,7,8]">
+        <span class="skeleton-media"></span>
+        <span class="skeleton-line skeleton-line--short"></span>
+        <span class="skeleton-line"></span>
+        <span class="skeleton-line skeleton-line--price"></span>
       </div>
     </div>
 
-    <!-- Loading -->
-    <div class="products-loading" *ngIf="loading()">
-      <i class="pi pi-spin pi-spinner"></i>
-      <p>Chargement des modèles…</p>
-    </div>
-
-    <!-- Error -->
     <div class="products-empty" *ngIf="!loading() && loadError()">
-      <i class="pi pi-exclamation-triangle"></i>
-      <h3>Impossible de charger la boutique</h3>
+      <i class="pi pi-exclamation-triangle" aria-hidden="true"></i>
+      <h2>Impossible de charger la boutique</h2>
       <p>Vérifiez votre connexion et réessayez.</p>
-      <button class="btn btn-primary" (click)="changeSort()">Réessayer</button>
+      <button type="button" class="btn btn-primary" (click)="changeSort()">Réessayer</button>
     </div>
 
-    <!-- Grid -->
     <div class="products-grid" *ngIf="!loading() && !loadError()">
       <app-product-card
         *ngFor="let product of products(); let i = index"
         [product]="product"
         appRevealAnimation
-        [appRevealAnimation]="((i % 3) * 0.08) + 's'"
+        [appRevealAnimation]="((i % 4) * 0.05) + 's'"
       ></app-product-card>
     </div>
 
     <div class="products-empty" *ngIf="!loading() && !loadError() && products().length === 0">
-      <i class="pi pi-search"></i>
-      <h3>Aucun modèle trouvé</h3>
+      <i class="pi pi-search" aria-hidden="true"></i>
+      <h2>Aucun produit ne correspond à votre recherche</h2>
       <p>Essayez un autre mot-clé ou parcourez toutes les catégories.</p>
-      <button class="btn btn-primary" (click)="clearSearch()">Voir tous les modèles</button>
+      <button type="button" class="btn btn-primary" (click)="clearFilters()">Effacer les filtres</button>
     </div>
   </div>
 </section>
+
+<div class="filter-overlay" *ngIf="filtersOpen()" (click)="closeFilters()" aria-hidden="true"></div>
+
+<aside
+  id="filters-panel"
+  class="filter-drawer"
+  [class.filter-drawer--open]="filtersOpen()"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="filters-title"
+>
+  <div class="filter-drawer-head">
+    <h2 id="filters-title">Filtrer par catégorie</h2>
+    <button type="button" class="filter-close" (click)="closeFilters()" aria-label="Fermer les filtres">
+      <i class="pi pi-times" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="filter-drawer-list">
+    <button
+      type="button"
+      *ngFor="let cat of categories"
+      class="drawer-filter"
+      [class.drawer-filter--active]="selectedCategory() === cat.value"
+      [attr.aria-pressed]="selectedCategory() === cat.value"
+      (click)="selectCategory(cat.value)"
+    >{{ cat.label }}</button>
+  </div>
+
+  <button type="button" class="btn btn-outline drawer-clear" (click)="clearFilters(); closeFilters()">
+    Tout afficher
+  </button>
+</aside>

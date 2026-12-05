@@ -1,11 +1,11 @@
 <article class="product-card">
   <div class="product-media">
-    <a routerLink="/produits/{{ product().id }}" class="product-media-link">
+    <a [routerLink]="['/produits', product().id]" class="product-media-link" [attr.aria-label]="'Voir ' + product().name">
       <img [src]="product().image" [alt]="product().name" class="product-image" loading="lazy">
       <img
         *ngIf="product().personImage"
         [src]="product().personImage"
-        [alt]="product().name + ' en porté'"
+        [alt]="product().name + ' porté'"
         class="product-image product-image--hover"
         loading="lazy"
       >
@@ -17,37 +17,38 @@
     </div>
 
     <button
+      type="button"
       class="wishlist-btn"
       (click)="toggleFavorite()"
       [class.wishlist-btn--on]="isFavorite()"
-      [attr.aria-label]="isFavorite() ? 'Retirer des favoris' : 'Ajouter aux favoris'"
-      aria-pressed="false"
+      [attr.aria-label]="isFavorite() ? 'Retirer ' + product().name + ' des favoris' : 'Ajouter ' + product().name + ' aux favoris'"
+      [attr.aria-pressed]="isFavorite()"
     >
-      <i class="pi" [ngClass]="isFavorite() ? 'pi-heart-fill' : 'pi-heart'"></i>
+      <i class="pi" [ngClass]="isFavorite() ? 'pi-heart-fill' : 'pi-heart'" aria-hidden="true"></i>
     </button>
   </div>
 
   <div class="product-body">
     <span class="product-category">{{ categoryLabel }}</span>
     <h3 class="product-name">
-      <a routerLink="/produits/{{ product().id }}">{{ product().name }}</a>
+      <a [routerLink]="['/produits', product().id]">{{ product().name }}</a>
     </h3>
 
     <p class="product-description">{{ product().description }}</p>
 
-    <div class="product-footer">
-      <div class="product-price">
-        <span class="price-now">{{ formattedPrice }}</span>
-        <span class="price-old" *ngIf="formattedOldPrice">{{ formattedOldPrice }}</span>
-      </div>
+    <div class="product-price">
+      <span class="price-now">{{ formattedPrice }}</span>
+      <span class="price-old" *ngIf="formattedOldPrice">{{ formattedOldPrice }}</span>
     </div>
 
     <div class="product-actions">
-      <button class="btn btn-primary btn-sm product-add" (click)="addToCart()" [disabled]="product().stock === 0">
-        <i class="pi pi-shopping-cart"></i>
-        {{ product().stock === 0 ? 'Rupture' : 'Ajouter' }}
+      <button type="button" class="btn btn-primary btn-sm product-add" (click)="addToCart()" [disabled]="product().stock === 0">
+        <i class="pi pi-shopping-cart" aria-hidden="true"></i>
+        {{ product().stock === 0 ? 'Épuisé' : 'Ajouter' }}
       </button>
-      <a routerLink="/produits/{{ product().id }}" class="btn btn-outline btn-sm">Voir</a>
+      <a [routerLink]="['/produits', product().id]" class="product-link">
+        Détails <i class="pi pi-arrow-right" aria-hidden="true"></i>
+      </a>
     </div>
   </div>
 </article>

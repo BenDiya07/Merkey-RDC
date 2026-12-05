@@ -1,11 +1,12 @@
-<div class="toast-container">
+<div class="toast-container" aria-live="polite">
   <div
     class="toast"
     *ngFor="let toast of toastService.toasts()"
     (click)="toastService.dismiss(toast.id)"
     role="status"
   >
-    <i [class]="'pi ' + toast.icon"></i>
-    <span>{{ toast.text }}</span>
+    <span class="toast-icon"><i [class]="'pi ' + toast.icon" aria-hidden="true"></i></span>
+    <span class="toast-text">{{ toast.text }}</span>
+    <i class="pi pi-times toast-close" aria-hidden="true"></i>
   </div>
 </div>

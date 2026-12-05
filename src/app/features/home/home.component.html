@@ -1,245 +1,263 @@
-﻿<!-- Hero -->
-<section class="hero">
-  <div class="container hero-inner">
-    <div class="hero-content" appRevealAnimation>
-      <span class="section-tag">Lunettes non médicales stylées</span>
-      <h1 class="hero-title">Affirmez votre style avec <span class="text-merkey-orange">Merkey</span></h1>
+﻿<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy" appRevealAnimation>
+      <span class="eyebrow">Lunetterie · Kinshasa</span>
+      <h1 class="hero-title">Le style commence par le <span>regard</span>.</h1>
       <p class="hero-subtitle">
-        Des lunettes tendance, légères et accessibles, livrées partout en RDC. Trouvez le modèle qui vous ressemble.
+        Des lunettes non médicales légères, actuelles et accessibles, livrées partout en RDC.
+        Trouvez la monture qui accompagne votre quotidien.
       </p>
 
+      <div class="hero-actions">
+        <a routerLink="/produits" class="btn btn-primary btn-lg">
+          <i class="pi pi-shopping-bag" aria-hidden="true"></i>
+          Découvrir la collection
+        </a>
+        <a routerLink="/suivi" class="btn btn-outline btn-lg">
+          <i class="pi pi-search" aria-hidden="true"></i>
+          Suivre ma commande
+        </a>
+      </div>
+
       <form class="hero-search" (ngSubmit)="onSearch()" role="search">
-        <i class="pi pi-search hero-search-icon"></i>
+        <i class="pi pi-search" aria-hidden="true"></i>
         <input
           type="search"
           [(ngModel)]="searchInput"
           name="home-search"
-          class="hero-search-input"
           placeholder="Rechercher un modèle, une catégorie..."
+          aria-label="Rechercher un produit"
         >
-        <button type="submit" class="btn btn-orange">Rechercher</button>
+        <button type="submit" class="btn btn-primary btn-sm">Rechercher</button>
       </form>
 
       <div class="hero-tags">
-        <span class="hero-tags-label">Populaire :</span>
-        <button *ngFor="let tag of popularTags" class="hero-tag" (click)="goToCategory(tag.category)">
-          {{ tag.label }}
-        </button>
-      </div>
-
-      <div class="hero-actions">
-        <a routerLink="/produits" class="btn btn-primary btn-lg">
-          <i class="pi pi-shopping-bag"></i> Découvrir la collection
-        </a>
+        <span>Explorer :</span>
+        <button
+          type="button"
+          *ngFor="let tag of popularTags"
+          class="hero-tag"
+          (click)="goToCategory(tag.category)"
+        >{{ tag.label }}</button>
       </div>
     </div>
 
-    <div class="hero-visual">
-      <div class="hero-image-frame" appRevealAnimation>
-        <img src="images/model-photo.webp" alt="Portrait avec lunettes Merkey" class="hero-image">
-        <span class="hero-float-card hero-float-card--rating" *ngIf="site.features.showRatings">
-          <i class="pi pi-star-fill"></i> 4.9/5 — plus de 1200 avis
-        </span>
-        <span class="hero-float-card hero-float-card--discount">
-          <i class="pi pi-wallet"></i> Paiement à la livraison
-        </span>
+    <figure class="hero-figure" appRevealAnimation>
+      <div class="hero-image-wrap">
+        <img src="images/model-photo.webp" alt="Portrait portant des lunettes Merkey" class="hero-image">
       </div>
+      <figcaption>
+        <span>Collection Merkey</span>
+        <span>Lunettes non médicales</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="trust-section">
+  <div class="container">
+    <div class="trust-strip">
+      <div class="trust-item">
+        <i class="pi pi-truck" aria-hidden="true"></i>
+        <div>
+          <strong>Livraison en RDC</strong>
+          <span>Suivi jusqu'à la réception</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <i class="pi pi-wallet" aria-hidden="true"></i>
+        <div>
+          <strong>Paiement à la livraison</strong>
+          <span>Réglez à la réception</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <i class="pi pi-search" aria-hidden="true"></i>
+        <div>
+          <strong>Suivi de commande</strong>
+          <span>Référence et téléphone</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <i class="pi pi-whatsapp" aria-hidden="true"></i>
+        <div>
+          <strong>Support WhatsApp</strong>
+          <span>Une équipe à votre écoute</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="load-alert" *ngIf="loadError()" role="status">
+      <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+      Certains produits n'ont pas pu être chargés. Rechargez la page pour réessayer.
     </div>
   </div>
 </section>
 
-<!-- Trust strip -->
-<section class="trust-strip">
-  <div class="container trust-strip-inner">
-    <div class="trust-strip-item">
-      <i class="pi pi-truck"></i>
-      <div>
-        <strong>Livraison rapide</strong>
-        <span>Partout en RDC</span>
-      </div>
-    </div>
-    <div class="trust-strip-item">
-      <i class="pi pi-wallet"></i>
-      <div>
-        <strong>{{ site.commerce.paymentMethods[0] }}</strong>
-        <span>Commande simple et sécurisée</span>
-      </div>
-    </div>
-    <div class="trust-strip-item">
-      <i class="pi pi-shield"></i>
-      <div>
-        <strong>Qualité garantie</strong>
-        <span>Produits testés et vérifiés</span>
-      </div>
-    </div>
-    <div class="trust-strip-item">
-      <i class="pi pi-headphones"></i>
-      <div>
-        <strong>Support WhatsApp</strong>
-        <span>Réponse en 24h</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Categories -->
 <section class="section categories">
   <div class="container">
-    <span class="section-tag section-tag--center">Nos collections</span>
-    <h2 class="section-title section-title--center">Shop par catégorie</h2>
+    <div class="section-heading">
+      <div>
+        <span class="section-tag">Nos collections</span>
+        <h2 class="section-title">Trouvez votre monture</h2>
+      </div>
+      <a routerLink="/produits" class="text-link">Tout voir <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
+    </div>
 
     <div class="categories-grid">
       <a
         *ngFor="let cat of categories; let i = index"
+        [routerLink]="['/produits']"
+        [queryParams]="{ cat: cat.value }"
         class="category-card"
-        (click)="goToCategory(cat.value)"
         appRevealAnimation
-        [appRevealAnimation]="(i * 0.08) + 's'"
+        [appRevealAnimation]="(i * 0.06) + 's'"
       >
-        <div class="category-image-wrap">
+        <span class="category-image-wrap">
           <img [src]="cat.image" [alt]="cat.label" class="category-image" loading="lazy">
-        </div>
-        <h3 class="category-title">{{ cat.label }}</h3>
-        <p class="category-description">{{ cat.description }}</p>
-        <span class="category-link">Découvrir <i class="pi pi-arrow-right"></i></span>
+        </span>
+        <span class="category-content">
+          <span class="category-title">{{ cat.label }}</span>
+          <span class="category-description">{{ cat.description }}</span>
+          <span class="category-link">Découvrir <i class="pi pi-arrow-right" aria-hidden="true"></i></span>
+        </span>
       </a>
     </div>
   </div>
 </section>
 
-<!-- Deals -->
 <section class="section deals" *ngIf="deals().length">
   <div class="container">
-    <div class="section-heading-row">
+    <div class="section-heading">
       <div>
         <span class="section-tag">Promotions</span>
         <h2 class="section-title">Les bonnes affaires du moment</h2>
       </div>
-      <a routerLink="/produits" class="btn btn-outline">Voir tout <i class="pi pi-arrow-right"></i></a>
+      <a routerLink="/produits" class="text-link">Voir tout <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
     </div>
 
-    <div class="deals-grid">
+    <div class="product-grid">
       <app-product-card
         *ngFor="let product of deals(); let i = index"
         [product]="product"
         appRevealAnimation
-        [appRevealAnimation]="(i * 0.1) + 's'"
+        [appRevealAnimation]="(i * 0.06) + 's'"
       ></app-product-card>
     </div>
   </div>
 </section>
 
-<!-- Best sellers -->
-<section class="section section--alt bestsellers">
+<section class="section section--surface bestsellers">
   <div class="container">
-    <div class="section-heading-row">
+    <div class="section-heading">
       <div>
         <span class="section-tag">Sélection</span>
         <h2 class="section-title">Nos coups de cœur</h2>
       </div>
-      <a routerLink="/produits" class="btn btn-outline">Voir toute la collection <i class="pi pi-arrow-right"></i></a>
+      <a routerLink="/produits" class="text-link">Voir la collection <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
     </div>
 
-    <div class="bestsellers-grid">
+    <div class="product-grid">
       <app-product-card
         *ngFor="let product of bestSellers(); let i = index"
         [product]="product"
         appRevealAnimation
-        [appRevealAnimation]="(i * 0.08) + 's'"
+        [appRevealAnimation]="(i * 0.06) + 's'"
       ></app-product-card>
     </div>
   </div>
 </section>
 
-<!-- Promo banner -->
 <section class="promo-banner">
   <div class="container promo-banner-inner">
-    <div class="promo-banner-text">
-      <span class="promo-banner-code">CODE : {{ site.commerce.promo.code }}</span>
-      <h2 class="promo-banner-title">Bénéficiez de -{{ site.commerce.promo.percent }}% sur votre première commande</h2>
-      <p class="promo-banner-sub">Utilisez le code aux caisses WhatsApp ou au moment de votre commande.</p>
-      <a routerLink="/produits" class="btn btn-light btn-lg"><i class="pi pi-tags"></i> J'en profite</a>
+    <div>
+      <span class="promo-code">Code {{ site.commerce.promo.code }}</span>
+      <h2 class="promo-title">-{{ site.commerce.promo.percent }}% sur votre première commande</h2>
+      <p class="promo-sub">Utilisez le code au moment de votre commande ou sur WhatsApp.</p>
+      <a routerLink="/produits" class="btn btn-light btn-lg">
+        <i class="pi pi-tags" aria-hidden="true"></i>
+        J'en profite
+      </a>
     </div>
-    <div class="promo-banner-art">-{{ site.commerce.promo.percent }}%</div>
+    <span class="promo-art" aria-hidden="true">-{{ site.commerce.promo.percent }}%</span>
   </div>
 </section>
 
-<!-- New arrivals -->
 <section class="section newarrivals">
   <div class="container">
-    <div class="section-heading-row">
+    <div class="section-heading">
       <div>
         <span class="section-tag">Nouveautés</span>
         <h2 class="section-title">Les derniers arrivés</h2>
       </div>
-      <a routerLink="/produits" class="btn btn-outline">Tout voir <i class="pi pi-arrow-right"></i></a>
+      <a routerLink="/produits" class="text-link">Tout voir <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
     </div>
 
-    <div class="newarrivals-grid">
+    <div class="product-grid">
       <app-product-card
         *ngFor="let product of newArrivals(); let i = index"
         [product]="product"
         appRevealAnimation
-        [appRevealAnimation]="(i * 0.08) + 's'"
+        [appRevealAnimation]="(i * 0.06) + 's'"
       ></app-product-card>
     </div>
   </div>
 </section>
 
-<!-- About teaser -->
 <section class="section about-teaser">
   <div class="container about-teaser-inner">
-    <div class="about-teaser-image" appRevealAnimation>
-      <img src="images/team-photo.webp" alt="L'équipe Merkey">
-    </div>
     <div class="about-teaser-content" appRevealAnimation>
       <span class="section-tag">À propos de Merkey</span>
-      <h2 class="section-title">Une marque née d'une passion pour le style</h2>
+      <h2 class="section-title">Une lunetterie pensée pour la vie réelle.</h2>
       <p class="section-subtitle">
-        Merkey est née d'une conviction simple : tout le monde mérite d'avoir du style. Nos lunettes non médicales allient design, confort et accessibilité.
+        Merkey sélectionne des montures confortables et faciles à porter pour compléter votre style,
+        sans promesse médicale. Notre équipe vous accompagne du choix à la livraison.
       </p>
-      <a routerLink="/a-propos" class="btn btn-primary">En savoir plus <i class="pi pi-arrow-right"></i></a>
+      <a routerLink="/a-propos" class="btn btn-outline">
+        En savoir plus <i class="pi pi-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+    <div class="about-teaser-image" appRevealAnimation>
+      <img src="images/team-photo.webp" alt="L'équipe Merkey à Kinshasa" loading="lazy">
     </div>
   </div>
 </section>
 
-<!-- Testimonials -->
-<section class="section section--alt testimonials" *ngIf="site.features.showTestimonials">
+<section class="section testimonials" *ngIf="site.features.showTestimonials">
   <div class="container">
-    <span class="section-tag section-tag--center">Ils nous font confiance</span>
-    <h2 class="section-title section-title--center">Ce que disent nos clients</h2>
+    <div class="section-heading section-heading--center">
+      <div>
+        <span class="section-tag">Ils nous font confiance</span>
+        <h2 class="section-title">Ce que disent nos clients</h2>
+      </div>
+    </div>
 
     <div class="testimonials-grid">
       <figure class="testimonial-card" *ngFor="let t of testimonials; let i = index" appRevealAnimation [appRevealAnimation]="(i * 0.1) + 's'">
-        <div class="testimonial-stars">
-          <i class="pi pi-star-fill" *ngFor="let s of testimonialStars(t.rating)"></i>
+        <div class="testimonial-stars" *ngIf="t.rating">
+          <i class="pi pi-star-fill" *ngFor="let s of testimonialStars(t.rating)" aria-hidden="true"></i>
         </div>
-        <blockquote class="testimonial-content">« {{ t.content }} »</blockquote>
-        <figcaption class="testimonial-author">
-          <div class="testimonial-avatar"><i class="pi pi-user"></i></div>
-          <div>
-            <p class="testimonial-name">{{ t.name }}</p>
-            <p class="testimonial-role">{{ t.role }}</p>
-          </div>
+        <blockquote>« {{ t.content }} »</blockquote>
+        <figcaption>
+          <span class="testimonial-avatar"><i class="pi pi-user" aria-hidden="true"></i></span>
+          <span>
+            <strong>{{ t.name }}</strong>
+            <small>{{ t.role }}</small>
+          </span>
         </figcaption>
       </figure>
-    </div>
-
-    <div class="testimonials-note">
-      <i class="pi pi-star-fill"></i>
-      <span><strong>4.9 / 5</strong> — basé sur plus de 1200 avis clients vérifiés</span>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
 <section class="cta">
   <div class="container cta-inner">
-    <div class="cta-badge"><i class="pi pi-star-fill"></i></div>
-    <h2 class="cta-title">Prêt à passer au niveau supérieur ?</h2>
-    <p class="cta-subtitle">Parcourez notre collection et trouvez la paire qui vous ressemble.</p>
-    <a routerLink="/produits" class="btn btn-orange btn-lg">
-      <i class="pi pi-shopping-bag"></i> Voir la boutique
+    <span class="section-tag">Votre prochaine monture</span>
+    <h2 class="cta-title">Parcourez la collection Merkey.</h2>
+    <p class="cta-subtitle">Des modèles choisis pour leur style, leur confort et leur simplicité.</p>
+    <a routerLink="/produits" class="btn btn-primary btn-lg">
+      <i class="pi pi-shopping-bag" aria-hidden="true"></i>
+      Voir la boutique
     </a>
   </div>
 </section>
